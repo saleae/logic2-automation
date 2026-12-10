@@ -15,31 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       
-      - name: Build .tar.gz (sdist)
+      - name: Prepare documentation redirects
         run: |
-          cd python
-          python -m pip install --upgrade build
-          python -m build --sdist
-          cp dist/*.tar.gz docs/source/_static
-
-      - name: Build docs
-        run: |
-          # Build GRPC files - they are required for generating the docs.
-          cd python
-          python -m pip install -r requirements.txt
-          python grpc_build_hook.py
-
-          cd docs
-          python -m pip install -r requirements.txt
-
-          # Configure SPHINXOPTS to treat warnings as errors
-          make html SPHINXOPTS='-W'
-
-          touch build/html/.nojekyll
+          mkdir -p _site
+          cp docs/redirect.html _site/index.html
+          # Redirect bookmarks to pages from the former Sphinx documentation.
+          cp docs/redirect.html _site/404.html
+          touch _site/.nojekyll
 
       - name: Publish docs to gh-pages branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: python/docs/build/html
+          folder: _site
 

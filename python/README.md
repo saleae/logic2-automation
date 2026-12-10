@@ -2,7 +2,7 @@
 
 `logic2-automation` implements a Python client for the [Logic 2 Automation API](https://www.saleae.com/automation/).
 
-Documentation can be found at https://saleae.github.io/logic2-automation/
+Documentation can be found at https://docs.saleae.com/automation
 
 
 ## Changelog

@@ -6,7 +6,7 @@ Please note that the current relase is in **beta** and will likely to have break
 
 This repository contains the gRPC .proto definition file for the API, and a Python library for using the API.  You can generate gRPC bindings for other languages using the .proto file.
 
-You can read more about the Python API at https://saleae.github.io/logic2-automation/
+You can read more about the Python API at https://docs.saleae.com/automation
 
 ## Contents
 
